@@ -1,20 +1,14 @@
 import React from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Graph, palette, catalogue, type Pattern, Axis, Bar, Cell, Marker } from './Graph';
-
-function Sheet({label,title,children}:{label:string;title:string;children:React.ReactNode}){
- return <main className="instrument instrument-sheet"><p className="instrument-label">{label}</p><h1>{title}</h1>{children}</main>;
-}
+import type {StoryObj,Meta} from '@storybook/react-vite';
+import {Widget} from './Widgets';
+import {Kpi, Meter, StatusSignal} from './System';
 function Welcome(){
- return <Sheet label="INSTRUMENT / V1.0" title="Less, but better.">
-  <p>A living visual reference for compact, dark-mode iPhone information instruments. Functional modernism, precision electronic instrumentation, and editorial restraint. One question, one main reading, one chart.</p>
-  <div className="instrument-rule"/>
-  <div className="instrument-grid">{[['FOUNDATIONS','Color, type, geometry'],['COMPONENTS','Independent editable primitives'],['GRAPH ATLAS','G01–G12 chart specimens'],['GUIDELINES','Integrity, states, implementation']].map(([a,b])=><div key={a} className="instrument-spec"><p className="instrument-label">{a}</p><p>{b}</p></div>)}</div>
-  <h2>Design fixtures</h2><p>All values on this website are illustrative, not personal measurements. G01, G08 and G09 extend established widget patterns; nine additional patterns are proposed for future use.</p>
-  <div className="instrument-rule"/><Graph pattern="G01"/>
- </Sheet>;
+ return <main className="instrument instr-dashboard" style={{maxWidth:1000}}><header className="instr-head"><div><p className="instrument-label">INSTRUMENT / V1.1</p><h1>Information, engineered.</h1><p className="instr-sub">A modular design system for personal information instruments, iPhone widgets and responsive dashboards.</p></div><StatusSignal label="Design reference"/></header>
+ <div className="instr-grid"><div className="instr-panel instr-span-8"><h2>One question. One meaningful signal.</h2><p className="instr-sub" style={{marginTop:10}}>Functional modernism, precision electronic instrumentation and Swiss editorial restraint. Designed for glanceability, aligned data and truthful states.</p><div className="instr-section instr-grid"><div className="instr-span-6"><Kpi label="Page views" value="2,481" unit="views" detail="Last 7 days" series={[7,11,8,14,12,19,17]}/></div><div className="instr-span-6"><Meter value={76} label="Capacity"/></div></div></div><div className="instr-panel instr-span-4"><p className="instrument-label">PALETTE</p><div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:5,marginTop:18}}>{['#0B0B0B','#F7F6F2','#FF6A16','#A3A3A3','#606060','#333333','#242424','#FFFFFF'].map(color=><div key={color} title={color} style={{height:32,background:color,border:'1px solid #333333',borderRadius:3}}/>)}</div><p className="instr-sub" style={{marginTop:12}}>One orange meaning per reading.</p></div></div>
+ <div className="instr-section"><div className="instr-section-head"><h2>Design library</h2><span className="instr-sub">Browse using the Storybook navigation</span></div><div className="instr-grid">{[['Foundations','Tokens, type, scale and spacing'],['Components','Metrics, controls, tables, feedback, editorial rows'],['Graph Atlas','12 graph patterns · G01–G12'],['Widgets','15 logical widget patterns plus family layouts'],['Dashboards','5 complete interactive dashboard examples'],['Guidelines','Data integrity, implementation and accessibility']].map(([title,desc])=><div className="instr-panel instr-span-4" key={title}><span className="instrument-label">{title}</span><p style={{marginTop:10,fontSize:14,lineHeight:1.45}}>{desc}</p></div>)}</div></div>
+ <div className="instr-section"><div className="instr-section-head"><h2>Widget specimens</h2><span className="instr-sub">Synthetic readings · not live device data</span></div><div className="instr-gallery"><div><Widget kind="steps" family="small"/><div className="instr-gallery-caption">Daily progress / small</div></div><div><Widget kind="focus" family="small"/><div className="instr-gallery-caption">Focus availability / small</div></div></div></div>
+ </main>
 }
 const meta={title:'INSTRUMENT/Overview',component:Welcome,parameters:{layout:'padded'}} satisfies Meta<typeof Welcome>;
 export default meta;
-type Story=StoryObj<typeof meta>;
-export const Introduction:Story={};
+export const Introduction:StoryObj<typeof meta>={};

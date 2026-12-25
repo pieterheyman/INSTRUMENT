@@ -20,10 +20,10 @@ In GitHub, go to Settings → Pages → Build and deployment → Source → GitH
 
 Notion holds the prose design specification; Storybook is the editable implementation and visual reference. Update the matching G01–G12 IDs, data geometry, and state semantics together. Do not copy private source data, authentication credentials, or personal calendar details into this public repository.
 
-## Version 1.0
+## Version 1.1
 
 - Graph Atlas G01–G12 with controls for component states and relevant synthetic readings.
 - Foundations, tokens, reusable geometry primitives, guidelines and data integrity states.
-- Representative widget patterns; the production Scriptable scripts remain separate.
+- Fifteen widget patterns across small, medium and large logical families, plus gallery and layout recipes.\n- Five responsive dashboard examples with interactive period/category filters, sortable and searchable tables, progress meters, and data states.\n- Original field-watch dial schematic and deliberately labelled missing-media editorial thumbnails.\n- Production Scriptable scripts and real data integrations remain separate.
 
 The website itself is a static component reference, not an iPhone widget runtime.

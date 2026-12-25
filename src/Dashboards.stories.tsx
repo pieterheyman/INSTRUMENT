@@ -1,0 +1,10 @@
+import type {Meta,StoryObj} from '@storybook/react-vite';
+import {Dashboard,dashboardNames} from './Dashboards';
+const meta={title:'Dashboards/Full dashboards',component:Dashboard,parameters:{layout:'padded'},args:{kind:'personal'},argTypes:{kind:{control:'select',options:Object.keys(dashboardNames)}}} satisfies Meta<typeof Dashboard>;
+export default meta;
+type Story=StoryObj<typeof meta>;
+export const PersonalOverview:Story={args:{kind:'personal'}};
+export const EditorialAnalytics:Story={args:{kind:'analytics'}};
+export const DeviceOperations:Story={args:{kind:'operations'}};
+export const EditorialDesk:Story={args:{kind:'editorial'}};
+export const WatchCollection:Story={args:{kind:'portfolio'}};
